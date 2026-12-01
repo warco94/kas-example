@@ -1,0 +1,17 @@
+#!/bin/bash
+#
+# Build the BSP
+
+cd "$(dirname "$0")/.."
+
+source ./script/bbenv.sh
+
+BB_ARGS="${@:1}"
+
+log-info "Building..."
+
+echo kas-container ${IMAGE_CFG} ${BB_ARGS}
+
+kas-container build ${IMAGE_CFG} ${BB_ARGS} \
+    && { log-info "Build Success"; } \
+    || { log-warn "Build Failure"; }

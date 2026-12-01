@@ -1,0 +1,11 @@
+#!/bin/bash
+#
+# Shell for Bitbake commands
+
+cd "$(dirname "$0")/.."
+
+source ./script/bbenv.sh
+
+log-info "Bitbake Shell"
+
+kas-container shell ${IMAGE_CFG}

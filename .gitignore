@@ -1,0 +1,7 @@
+Session.vim
+build/
+.venv
+poky
+meta-*
+!meta-develer
+

@@ -1,0 +1,26 @@
+header:
+  version: 14
+
+repos:
+  meta-develer:
+    path: layers/meta-develer
+  poky:
+    url: https://github.com/yoctoproject/poky.git
+    path: layers/poky
+    branch: honister
+    commit: fd00d74f47ceb57a619c4d0a0553ff0a30bbb7a4
+    layers:
+        meta:
+        meta-poky:
+        meta-yocto-bsp:
+
+machine: qemudeveler
+distro: poky
+target:
+  - core-image-develer
+local_conf_header:
+  develer-vars: |
+    DISTRO_FEATURES:append = " systemd"
+    DISTRO_FEATURES_BACKFILL_CONSIDERED += "sysvinit"
+    VIRTUAL-RUNTIME_init_manager:forcevariable = "systemd"
+    VIRTUAL-RUNTIME_initscripts:forcevariable = "systemd-compat-units"
